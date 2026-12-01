@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']]
+    }
+  };
+  </script>
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+  <title>TikZ Craft - Math &amp; Graph Drawing Software for LaTeX / TikZ</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --text: #f1f5f9; 
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 28, 48, 0.95);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      padding: 85px 0 65px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      line-height: 1.4;
+      margin: 0 0 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 30px;
+      text-align: left;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: bold;
+      transition: opacity .2s;
+    }
+
+    .button:hover { opacity: .8; }
+
+    .button.secondary {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .screenshot {
+      margin: 45px auto 0;
+      max-width: 900px;
+      min-height: 330px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+    }
+
+    section {
+      padding: 65px 0;
+      scroll-margin-top: 75px;
+    }
+
+    section h2 {
+      font-size: 29px;
+      text-align: center;
+      margin: 0 0 12px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      max-width: 800px;
+      margin: 0 auto 38px;
+      text-align: left;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 19px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .examples {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .example {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .example-image {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .example p {
+      padding: 12px 18px;
+      margin: 0;
+      text-align: center;
+    }
+
+    .store-section {
+      text-align: center;
+      background: #172338;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .store-section p { color: var(--muted); }
+
+    .store-note {
+      font-size: 13px;
+      margin-top: 18px;
+      color: var(--accent) !important;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 750px) {
+      .nav { flex-direction: column; }
+      .features, .examples {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding-top: 55px; }
+      .screenshot { min-height: 220px; }
+    }
+
+    .compiler-image {
+      max-width: 1050px;
+      margin: 0 auto 55px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--panel);
+    }
+
+    .compiler-image:last-child {
+      margin-bottom: 0;
+    }
+
+    .compiler-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .latex-image {
+      max-width: 1050px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--panel);
+    }
+
+    .latex-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .functions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 750px) {
+      .functions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .function-category {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+      margin-bottom: 45px;
+      padding: 30px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .function-text h3 {
+      margin: 0 0 15px;
+      font-size: 23px;
+      color: var(--accent);
+    }
+
+    .function-text p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .function-text ul {
+      margin: 14px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .function-text li {
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .function-text li:last-child {
+      margin-bottom: 0;
+    }
+
+    .function-text li strong {
+      color: var(--text);
+    }
+
+    .function-images {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .function-images img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 750px) {
+      .function-category {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 20px;
+      }
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.6);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .lang-switch:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">TikZ Craft</div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#functions">Functions</a>
+        <a href="#ui">UI Guide</a>
+        <a href="#examples">LaTeX Integration</a>
+        <a href="#store">Get the App</a>
+        <!-- 日本語版 ja.html への切り替えリンク -->
+        <a href="ja.html" class="lang-switch" title="Switch to Japanese">
+          日本語 &#8594;
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container hero">
+      <!-- 確定したキャッチコピー（案2） -->
+      <h1>\(\mathrm{\LaTeX}\) diagrams &amp; plots, made simple and intuitive.</h1>
+      <p>
+        TikZ Craft is a dedicated Windows application designed to make \(\mathrm{\LaTeX}\) diagramming seamless and intuitive for everyone.<br>
+        Visually arrange and adjust elements on screen to automatically generate clean, minimal TikZ code that drops straight into your LaTeX documents. With a keyboard-driven workflow for rapid drawing and built-in compilation, the entire process—from design to final image export—is completed in a single standalone tool.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#store" class="button">Get on Microsoft Store</a>
+        <a href="#features" class="button secondary">Explore Features</a>
+      </div>
+
+      <div class="screenshot">
+        <img
+          src="images/samples.jpg"
+          alt="TikZ Craft Main Interface"
+          style="width:100%; height:auto; border-radius:8px;"
+        >
+      </div>
+    </div>
+
+    <!-- 6 Core Features -->
+    <section id="features">
+      <div class="container">
+        <h2>Key Features</h2>
+        <p class="section-description">
+          Six core strengths designed to combine an intuitive drawing experience with the inherent typographic beauty of \(\mathrm{\LaTeX}\).
+        </p>
+
+        <div class="features">
+          <!-- 確定したキーボード特化カード -->
+          <div class="card">
+            <h3>Pure Keyboard-Driven Workflow</h3>
+            <p>
+              Adopts a dedicated design where virtually all drawing is done via keyboard, eliminating tedious mouse-dragging fatigue. Follow the UI shortcuts and on-screen key guides to construct precise figures instantly without alignment stress.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Math Construction Aids</h3>
+            <p>
+              Covers a wide range of advanced mathematical constructions, from circumcircles, incircles, tangents, and normals to automatic regular polyhedron generation with 3D rotation, tree diagrams, and batch function plotting.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Clean &amp; Minimal TikZ Code</h3>
+            <p>
+              Generate clean, readable TikZ code directly from what you draw on screen with a single click. The minimal output integrates seamlessly into LaTeX documents without bloating your source files.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Built-in Instant Compilation</h3>
+            <p>
+              Featuring an integrated TeX compilation engine, inspect your finished graphics instantly on the spot. Export directly to high-resolution PNG, JPG, or PDF for lecture handouts and presentations.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Reusable Assets &amp; Re-editing</h3>
+            <p>
+              Save your drawings locally to fine-tune coordinates or adjustments anytime. Easily copy and paste existing figures as modular components into new files to build your visual library efficiently.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>100% Offline &amp; Responsive</h3>
+            <p>
+              A pure standalone Windows desktop application requiring no internet connection. Experience lag-free, snappy performance and focus on research or lesson preparation in any environment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comprehensive Functions -->
+    <section id="functions">
+      <div class="container">
+        <h2>Comprehensive Functions</h2>
+        <p class="section-description">
+          A complete suite of drawing and editing tools tailored for mathematics teaching, educational materials, and scientific research.
+        </p>
+
+        <!-- 1. Shapes & Functions -->
+        <div class="function-category">
+          <div class="function-text">
+            <h3>Versatile Shapes &amp; Function Plotting</h3>
+            <p>
+              Supports everything from elementary geometric figures to general mathematical function graphs and 3D spatial shapes.
+            </p>
+            <ul>
+              <li><strong>Basic Shapes &amp; Shaded Regions:</strong> Polygons, circles, ellipses, arcs, and filled regions with complex closed boundaries.</li>
+              <li><strong>Function Graphs:</strong> General function plotting, batch plotting of function/geometric sequences, and point plotting from CSV coordinates.</li>
+              <li><strong>Regular Polyhedra:</strong> Automatic generation by specifying the number of faces, paired with intuitive 3D free-view rotation.</li>
+              <li><strong>Tree Diagrams:</strong> Flexible branch and hierarchy configuration with automated layout generation.</li>
+            </ul>
+          </div>
+
+          <div class="function-images">
+            <img src="images/asteroid.jpg" alt="Shape Creation Examples">
+          </div>
+        </div>
+
+        <!-- 2. Geometric Aids -->
+        <div class="function-category">
+          <div class="function-text">
+            <h3>Specialized Math Construction Aids</h3>
+            <p>
+              Automate tedious geometric calculations and auxiliary constructions in a single click.
+            </p>
+            <ul>
+              <li><strong>Automated Geometric Elements:</strong> Circumcircle, incircle, triangle centers (centroid, circumcenter, incenter), and all polygon diagonals.</li>
+              <li><strong>Auxiliary Lines:</strong> Angle bisectors and trisectors, tangent and normal lines at points on arbitrary curves.</li>
+              <li><strong>Division &amp; Intersection:</strong> Internal division points on line segments, segment splitting at geometric and graph intersections.</li>
+              <li><strong>Dimension &amp; Symbol Annotation:</strong> Length markers, arrows, and geometric notations on lines and curves.</li>
+              <li><strong>Snapping System:</strong> Precise snapping to vertices, curve points, and intersections.</li>
+            </ul>
+          </div>
+
+          <div class="function-images">
+            <img src="images/ball.jpg" alt="Geometric Construction Features">
+          </div>
+        </div>
+
+        <!-- 3. Clean TikZ Output -->
+        <div class="function-category">
+          <div class="function-text">
+            <h3>Clean &amp; Readable TikZ Output</h3>
+            <p>
+              Exports human-readable, beautifully structured TikZ code from your visual drawings.
+            </p>
+            <ul>
+              <li><strong>Drop-in Simplicity:</strong> Clean code that pastes directly into your documents without bloat.</li>
+              <li><strong>Total Editing Freedom:</strong> Easily fine-tune and customize exported TikZ code in your favorite TeX editor.</li>
+            </ul>
+          </div>
+
+          <div class="function-images">
+            <img src="images/tikzexport1.jpg" alt="TikZ Code Export Screen">
+          </div>
+        </div>
+
+        <!-- 4. Built-in Compilation -->
+        <div class="function-category">
+          <div class="function-text">
+            <h3>Built-in Compilation &amp; Image Export</h3>
+            <p>
+              Directly interfaces with your local LaTeX environment to handle everything from compilation to image rendering.
+            </p>
+            <ul>
+              <li><strong>Multi-Engine Support:</strong> Full compatibility with LuaLaTeX, pdfLaTeX, XeLaTeX, and more.</li>
+              <li><strong>High-Resolution Formats:</strong> Save as crystal-clear PNG, JPG, or vector PDF, ready for PowerPoint, Word, or print.</li>
+              <li><strong>Custom Style Files:</strong> Freely customize the document preamble to include your own custom LaTeX style files (.sty).</li>
+            </ul>
+          </div>
+
+          <div class="function-images">
+            <img src="images/powerpoint2.jpg" alt="Image Export &amp; PowerPoint Integration">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Interface -->
+    <section id="ui">
+      <div class="container">
+        <h2>User Interface</h2>
+
+        <p class="section-description">
+          Shortcut keys are clearly displayed alongside drawing tools and editing menus. The status guide at the bottom continuously displays current steps and key hints, enabling first-time users to draw effortlessly.<br>
+          An interface designed to reduce mouse fatigue, build keyboard muscle memory, and let you focus entirely on your diagram at maximum speed.
+        </p>
+
+        <div class="compiler-image">
+          <img
+            src="images/001.png"
+            alt="TikZ Craft Main Drawing Interface"
+          >
+        </div>
+
+        <p class="section-description">
+          When TeX is installed on your system, compile and export graphics instantly within the application without external utilities.<br>
+          Edit generated TikZ code on the fly. Includes customizable preambles (with presets), high-resolution export up to 2400 dpi, transparent backgrounds, and white-line rendering for presentation slides—offering versatile options for practical publishing and classroom preparation.
+        </p>
+
+        <div class="compiler-image">
+          <img
+            src="images/002.png"
+            alt="TikZ Craft TeX Compilation and Image Export Settings"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- LaTeX Integration -->
+    <section id="examples">
+      <div class="container">
+        <h2>Seamless LaTeX Integration</h2>
+        <p class="section-description">
+          Export diagrams created in TikZ Craft directly as TikZ code.<br>
+          Embedding the generated code into your LaTeX documents ensures your mathematical figures and graphs remain sharp, mathematically precise, and perfectly matched with your document typography.
+        </p>
+
+        <div class="latex-image">
+          <img
+            src="images/image.jpg"
+            alt="TikZ Code and LaTeX Compilation Output"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Microsoft Store Information Section -->
+    <section id="store" class="store-section">
+      <div class="container">
+        <h2>Get TikZ Craft</h2>
+        <p><strong>Coming soon to the Microsoft Store for Windows 10 &amp; 11.</strong></p>
+        <p>Supported Languages: English, German, French, Italian, Spanish, Portuguese, Russian, Chinese, Korean, Japanese</p>
+        <p class="store-note">
+          * Store application in progress. The official store page and purchase link will be available here upon release.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 TikZ Craft. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
